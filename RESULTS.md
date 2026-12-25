@@ -83,6 +83,20 @@ The other 26 were 1 May 2026 and 25 random dates since 1999.
 
 5, 10 and 25 requests at once, three rounds each: all 120 were answered with 200. An answer usually took about 0.2 seconds, and 1.6 seconds after a pause.
 
+## A refused request without its JSON
+
+Later the same day, some answers to refused requests with a body came without their JSON, with the right status. It happened when the function answered without reading the body. Now `handler` always reads it first. 15 requests of each kind before the change, and two times 15 after it:
+
+| Request with a body | Status | Without JSON before | After |
+|---|---|---|---|
+| `POST /convert`, small body | 405 | 5 of 15 | 0 of 30 |
+| `POST /convert`, 8 KB | 405 | 13 of 15 | 0 of 30 |
+| `PUT /rates` | 405 | 11 of 15 | 0 of 30 |
+| `DELETE /rates` | 405 | 7 of 15 | 0 of 30 |
+| `POST /other` | 404 | 4 of 15 | 0 of 30 |
+
+`GET` requests with wrong values always had their JSON. For this check, `rates_api` was deployed under another name with the same code. `/status` still answered with the stored rates. The 88 local tests passed, and the three new ones fail without the change.
+
 ## Not tested live
 
 - The ECB cannot be reached, or sends a broken file. The automated tests cover this with a fake ECB.

@@ -19,7 +19,8 @@ What it does:
 Run live on 25 December 2026 in the Development environment of one Catalyst project (India data centre), with the real ECB files. Commands and outputs are in [RESULTS.md](RESULTS.md).
 
 - **Run live:** both functions, the daily job from a schedule, the full history import, and a retry after a failed job. All 7,165 stored days were equal to the ECB file, and 32 conversions were equal to a separate calculation, for weekdays, weekends and holidays. Also three overlapping jobs, a missing day, a changed rate, wrong input and 25 requests at once.
-- **Only tested locally:** the ECB cannot be reached, or sends a broken, cut off or old file, and lost or refused Data Store calls. 85 automated tests on Python 3.13 cover these with the real Python SDK (1.6.0), a small fake Data Store and a fake ECB. Live, a job that failed for another reason left the stored rates in place, and the API kept answering with them.
+- **Fixed later the same day:** some answers to refused `POST`, `PUT` and `DELETE` requests came without their JSON. The new version of `rates_api` was run live again: 150 refused requests, all with JSON.
+- **Only tested locally:** the ECB cannot be reached, or sends a broken, cut off or old file, and lost or refused Data Store calls. 88 automated tests on Python 3.13 cover these with the real Python SDK (1.6.0), a small fake Data Store and a fake ECB. Live, a job that failed for another reason left the stored rates in place, and the API kept answering with them.
 - **Not tested:** the Production environment, other data centres, a pre-defined cron made in the console (the schedule was made through the API), and running for more than one day.
 
 ## How it fits together

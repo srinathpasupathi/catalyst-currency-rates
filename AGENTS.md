@@ -18,7 +18,7 @@ Currency conversion with ECB euro reference rates. Two Python 3.13 functions on 
 ## Catalyst rules this code relies on
 
 - `zcatalyst_sdk.initialize(req=..., scope="admin")`: `req` must be a keyword. It takes the Flask request in an Advanced I/O function and the context in a job. Always pass it, for each request.
-- An Advanced I/O handler in Python gets a Flask request. The runtime brings Flask, so it is not in `requirements.txt`.
+- An Advanced I/O handler in Python gets a Flask request. The runtime brings Flask, so it is not in `requirements.txt`. Read the request body before every answer, also for a refusal: otherwise the caller can get the status without the JSON. `handler` in `rates_api/main.py` does this.
 - A job must end with `context.close_with_success()` or `context.close_with_failure()`.
 - `execute_query` returns rows as `{"TableName": {...}}`. Whole numbers come back as strings.
 - A SELECT returns at most 300 rows by default, without a warning when there are more. ROWID order is not date order. Page and sort by `day_no`.

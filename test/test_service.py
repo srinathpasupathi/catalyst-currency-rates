@@ -1,10 +1,13 @@
 """Both real functions with the real SDK, against a fake Catalyst and a fake ECB."""
 import importlib
+import io
 import threading
 import time
 from datetime import date, timedelta
 
 import pytest
+from flask import Request
+from werkzeug.test import EnvironBuilder
 from zcatalyst_sdk.exceptions import CatalystCredentialError
 
 from conftest import Context, JobRequest, ecb_file, together
@@ -188,6 +191,16 @@ def test_bad_requests_never_reach_data_store(filled):
     assert filled.get("/other")[0] == 404
     assert filled.get("/convert", method="POST")[0] == 405
     assert filled.catalyst.requests == []
+
+
+@pytest.mark.parametrize("method, path, status", [
+    ("POST", "/convert", 405), ("DELETE", "/rates", 405), ("POST", "/other", 404)])
+def test_the_body_is_read_before_a_refusal(filled, method, path, status):
+    # Otherwise the caller can get an answer without its JSON.
+    body = io.BytesIO(b"x" * 100_000)
+    environ = EnvironBuilder(path=path, method=method, input_stream=body, content_length=100_000).get_environ()
+    assert filled.api.handler(Request(environ)).status_code == status
+    assert body.tell() == 100_000
 
 
 def test_other_refusals(filled, service):

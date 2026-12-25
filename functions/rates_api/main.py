@@ -22,6 +22,15 @@ SOURCE = {
 
 
 def handler(request: Request):
+    response = answer(request)
+    # Read what is left of the body, also when the request is refused.
+    # If a body stays unread, the caller can get the status without the JSON.
+    while request.stream.read(64 * 1024):
+        pass
+    return response
+
+
+def answer(request):
     path = request.path.rstrip("/")
     try:
         if path not in ROUTES:
