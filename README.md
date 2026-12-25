@@ -85,7 +85,7 @@ You also need a Catalyst project and the Catalyst CLI (`npm install -g zcatalyst
 
    Set **Is Unique** when you create the column, because [it cannot be changed later](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). Without it, two runs at the same time can store a day twice. Clear all permissions of the App User role on both tables: only the functions need them.
 
-2. Link the folder and deploy. Keep the existing `catalyst.json` if the CLI asks. It uses Python 3.13 on your machine to install `requirements.txt` during the deploy.
+2. Link the folder and deploy. Check afterwards that the content of `catalyst.json` is unchanged. The CLI uses Python 3.13 on your machine to install `requirements.txt` during the deploy. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```sh
    catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
