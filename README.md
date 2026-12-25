@@ -183,6 +183,10 @@ This project has no connection to the ECB. The MIT license covers the code, not 
 - You need rates during the day, buying and selling rates, or crypto. The ECB publishes one rate per working day.
 - You need a currency that the ECB does not publish. There are 29 besides the euro at the moment.
 
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
+
 ## Related examples
 
 - [catalyst-csv-import-python](https://github.com/srinathpasupathi/catalyst-csv-import-python): import a large CSV file and resume if time runs out

@@ -21,7 +21,7 @@ Currency conversion with ECB euro reference rates. Two Python 3.13 functions on 
 - An Advanced I/O handler in Python gets a Flask request. The runtime brings Flask, so it is not in `requirements.txt`.
 - A job must end with `context.close_with_success()` or `context.close_with_failure()`.
 - `execute_query` returns rows as `{"TableName": {...}}`. Whole numbers come back as strings.
-- A SELECT returns at most 300 rows, without a warning when there are more. ROWID order is not date order. Page and sort by `day_no`.
+- A SELECT returns at most 300 rows by default, without a warning when there are more. ROWID order is not date order. Page and sort by `day_no`.
 - A duplicate in a unique column gives `CatalystAPIError` with code `DUPLICATE_VALUE`. When one row of an `insert_rows` call was a duplicate, none of its rows were stored (measured on 25 December 2026 in the Development environment). That is why `insert_days` then adds them one by one.
 - `get_all_job_params()` returned `{}` for a job without parameters.
 - Data Store has no transactions. A conditional UPDATE is not a lock; use an insert into a unique column.
@@ -39,3 +39,7 @@ Currency conversion with ECB euro reference rates. Two Python 3.13 functions on 
 - Do not put a value into ZCQL that is not a number made by `number()` or `int()`.
 - ZCQL `=` ignores upper and lower case, unique columns do not. Currency codes are put into upper case first and are looked up in Python, not in ZCQL.
 - Do not log `str(error)` of an SDK error. Its `value` can hold tokens. Use `describe()`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
