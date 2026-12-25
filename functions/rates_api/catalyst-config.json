@@ -1,0 +1,8 @@
+{
+  "deployment": {
+    "name": "rates_api",
+    "stack": "python_3_13",
+    "type": "advancedio"
+  },
+  "execution": { "main": "main.py" }
+}

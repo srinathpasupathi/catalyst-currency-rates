@@ -1,0 +1,8 @@
+{
+  "deployment": {
+    "name": "fetch_rates",
+    "stack": "python_3_13",
+    "type": "job"
+  },
+  "execution": { "main": "main.py" }
+}

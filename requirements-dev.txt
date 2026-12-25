@@ -1,0 +1,4 @@
+-r functions/fetch_rates/requirements.txt
+# The Catalyst Python runtime brings its own Flask: 2.3.3 on python_3_13 on 25 December 2026. This one is for the tests.
+flask==2.3.3
+pytest==9.2.0

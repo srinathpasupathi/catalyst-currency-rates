@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "targets": ["rates_api", "fetch_rates"],
+    "ignore": [],
+    "source": "functions"
+  }
+}

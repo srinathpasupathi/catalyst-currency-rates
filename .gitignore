@@ -1,0 +1,8 @@
+.catalystrc
+.build/
+*.log
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+REPO.json
