@@ -183,6 +183,15 @@ This project has no connection to the ECB. The MIT license covers the code, not 
 - You need rates during the day, buying and selling rates, or crypto. The ECB publishes one rate per working day.
 - You need a currency that the ECB does not publish. There are 29 besides the euro at the moment.
 
+## Related examples
+
+- [catalyst-csv-import-python](https://github.com/srinathpasupathi/catalyst-csv-import-python): import a large CSV file and resume if time runs out
+- [catalyst-cron-heartbeat](https://github.com/srinathpasupathi/catalyst-cron-heartbeat): get an alert when a scheduled job did not run
+- [catalyst-feed-digest](https://github.com/srinathpasupathi/catalyst-feed-digest): read RSS and Atom feeds and make one digest a day
+- [catalyst-page-analytics](https://github.com/srinathpasupathi/catalyst-page-analytics): count page views on a small website without storing who came
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
+
 ## License
 
 MIT, for the code.
